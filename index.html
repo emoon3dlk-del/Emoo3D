@@ -122,31 +122,53 @@ h2 { font-size: clamp(34px, 4vw, 49px); letter-spacing: -2.5px; margin: 12px 0 0
 footer { border-top: 1px solid var(--border); padding: 30px 0; color: #888; font-size: 10px; }
 .footer-inner { display: flex; justify-content: space-between; gap: 20px; }
 
-/* CART DRAWER */
+/* ===================================
+   CART DRAWER — PC + MOBILE SCROLL FIX
+=================================== */
 .cart-overlay {
   position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 500;
   opacity: 0; pointer-events: none; transition: opacity .25s;
 }
 .cart-overlay.open { opacity: 1; pointer-events: auto; }
+
 .cart-drawer {
-  position: fixed; top: 0; right: 0; height: 100vh; width: 420px; max-width: 100vw;
-  background: white; z-index: 600; display: flex; flex-direction: column;
-  transform: translateX(100%); transition: transform .3s ease;
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  height: 100dvh;              /* modern mobile-safe viewport */
+  width: 420px;
+  max-width: 100vw;
+  background: white;
+  z-index: 600;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;            /* CRITICAL: prevents the drawer itself from scrolling */
+  transform: translateX(100%);
+  transition: transform .3s ease;
   box-shadow: -20px 0 40px rgba(0,0,0,0.1);
 }
 .cart-drawer.open { transform: translateX(0); }
+
 .cart-head {
-  padding: 20px 22px; border-bottom: 1px solid var(--border);
-  display: flex; justify-content: space-between; align-items: center;
-  flex-shrink: 0;
+  padding: 20px 22px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex: 0 0 auto;              /* CRITICAL: fixed size, never grows or shrinks */
+  background: white;
 }
 .cart-head h3 { margin: 0; font-size: 18px; letter-spacing: -.5px; }
 .cart-close { background: none; border: 0; font-size: 24px; cursor: pointer; color: #888; }
+
 .cart-body {
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow-y: auto;
+  flex: 1 1 auto;              /* take up remaining space */
+  min-height: 0;               /* CRITICAL: allows flex child to shrink below content size */
+  overflow-y: auto;            /* only the item list scrolls */
+  overflow-x: hidden;
   padding: 15px 22px;
+  -webkit-overflow-scrolling: touch;
 }
 .cart-empty { text-align: center; color: #999; padding: 60px 0; font-size: 13px; }
 
@@ -167,10 +189,12 @@ footer { border-top: 1px solid var(--border); padding: 30px 0; color: #888; font
 .remove-item { background: none; border: 0; color: #b42318; font-size: 11px; cursor: pointer; padding: 0; margin-top: 4px; }
 
 .cart-foot {
+  flex: 0 0 auto;              /* CRITICAL: pinned at bottom */
   padding: 20px 22px;
   border-top: 1px solid var(--border);
   background: #fafafa;
-  flex-shrink: 0;
+  max-height: 70vh;            /* safety: never taller than screen */
+  overflow-y: auto;            /* if it ever gets tall, it scrolls internally */
 }
 .cart-total-row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 13px; }
 .cart-total-row.total { font-size: 18px; font-weight: 800; margin: 12px 0 18px; }
@@ -181,14 +205,13 @@ footer { border-top: 1px solid var(--border); padding: 30px 0; color: #888; font
 }
 .checkout-btn:hover { background: #1ea952; }
 
-/* Checkout form */
 .checkout-form {
+  flex: 0 0 auto;              /* CRITICAL: not part of scroll */
   padding: 16px 22px;
   border-top: 1px solid var(--border);
   background: white;
   display: none;
-  flex-shrink: 0;
-  max-height: 60vh;
+  max-height: 70vh;
   overflow-y: auto;
 }
 .checkout-form.open { display: block; }
