@@ -122,9 +122,7 @@ h2 { font-size: clamp(34px, 4vw, 49px); letter-spacing: -2.5px; margin: 12px 0 0
 footer { border-top: 1px solid var(--border); padding: 30px 0; color: #888; font-size: 10px; }
 .footer-inner { display: flex; justify-content: space-between; gap: 20px; }
 
-/* ===================================
-   CART DRAWER
-=================================== */
+/* CART DRAWER */
 .cart-overlay {
   position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 500;
   opacity: 0; pointer-events: none; transition: opacity .25s;
@@ -346,7 +344,12 @@ footer { border-top: 1px solid var(--border); padding: 30px 0; color: #888; font
   </div>
   <div class="cart-foot" id="cartFoot" style="display:none">
     <div class="cart-total-row"><span>Subtotal</span><span id="cartSubtotal">LKR 0</span></div>
+    <div class="cart-total-row"><span>Delivery (Islandwide)</span><span id="cartDelivery">LKR 350</span></div>
     <div class="cart-total-row total"><span>Total</span><span id="cartTotal">LKR 0</span></div>
+    <div style="background:#fff8e1;border:1px solid #ffe082;border-radius:6px;padding:10px 12px;margin-bottom:14px;font-size:11px;line-height:1.6;color:#8a6d00">
+      <strong>⚠️ Confirmation payment</strong><br>
+      Pay <strong>Rs 350</strong> to confirm your order. After you place the order here, we will check the list and send you our bank details. Once the Rs 350 is received, your order is confirmed and dispatched to the courier.
+    </div>
     <button class="checkout-btn" onclick="showCheckout()">CHECKOUT VIA WHATSAPP</button>
   </div>
   <div class="checkout-form" id="checkoutForm">
@@ -368,14 +371,11 @@ footer { border-top: 1px solid var(--border); padding: 30px 0; color: #888; font
 
 <script>
 
-/* ===================================
-   ⚠️ CHANGE THIS TO YOUR WHATSAPP NUMBER
-   Format: country code + number, no + or spaces
-   Sri Lanka example: 94771234567
-=================================== */
-const YOUR_WHATSAPP_NUMBER = "+94703431179";
+const YOUR_WHATSAPP_NUMBER = "94723431179";
 
 const API_URL = "https://script.google.com/macros/s/AKfycby0rbVBVNJxLB8jRyUqGv1LAqALudB_qDpGAX6cJz2X2pn1gzUAqG1NVqAJ30tgvq3f/exec";
+
+const DELIVERY_FEE = 350;
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -401,12 +401,9 @@ function api(action) {
   });
 }
 
-/* ===================================
-   STORE DATA
-=================================== */
 let allProducts = [];
 let activeFilter = "all";
-let cart = loadCart();   // { [productId]: { product, qty } }
+let cart = loadCart();
 
 function money(value) {
   return "LKR " + Number(value || 0).toLocaleString("en-LK");
@@ -421,9 +418,7 @@ function getProductType(product) {
   return "figure";
 }
 
-/* ===================================
-   CART STORAGE
-=================================== */
+/* CART STORAGE */
 function loadCart() {
   try {
     const raw = localStorage.getItem("emoon3d_cart");
@@ -439,9 +434,7 @@ function updateCartBadge() {
   document.getElementById("cartCount").textContent = count;
 }
 
-/* ===================================
-   PRODUCT CARD
-=================================== */
+/* PRODUCT CARD */
 function createProductCard(product) {
   const card = document.createElement("article");
   card.className = "product-card";
@@ -515,9 +508,7 @@ function createProductCard(product) {
   return card;
 }
 
-/* ===================================
-   FILTER / SEARCH
-=================================== */
+/* FILTER / SEARCH */
 function renderProducts() {
   const grid = document.getElementById("products");
   const search = document.getElementById("search").value.toLowerCase().trim();
@@ -558,9 +549,7 @@ document.querySelectorAll(".filter").forEach(button => {
 
 document.getElementById("search").addEventListener("input", renderProducts);
 
-/* ===================================
-   CART LOGIC
-=================================== */
+/* CART LOGIC */
 function addToCart(product) {
   if (!cart[product.id]) {
     cart[product.id] = { product, qty: 0 };
@@ -574,7 +563,7 @@ function removeFromCart(id) {
   delete cart[id];
   saveCart();
   renderCart();
-  renderProducts(); // refresh "IN CART" labels
+  renderProducts();
 }
 
 function changeQty(id, delta) {
@@ -589,7 +578,8 @@ function cartTotals() {
   Object.values(cart).forEach(item => {
     subtotal += Number(item.product.price) * item.qty;
   });
-  return { subtotal };
+  const delivery = subtotal > 0 ? DELIVERY_FEE : 0;
+  return { subtotal, delivery, total: subtotal + delivery };
 }
 
 function renderCart() {
@@ -647,13 +637,13 @@ function renderCart() {
 
     info.append(nm, pr, qty, rm);
     row.append(img, info);
-
     body.appendChild(row);
   });
 
   const t = cartTotals();
   document.getElementById("cartSubtotal").textContent = money(t.subtotal);
-  document.getElementById("cartTotal").textContent = money(t.subtotal);
+  document.getElementById("cartDelivery").textContent = money(t.delivery);
+  document.getElementById("cartTotal").textContent = money(t.total);
   foot.style.display = "block";
   updateCartBadge();
 }
@@ -676,7 +666,7 @@ function hideCheckout() {
 }
 
 /* ===================================
-   SEND ORDER VIA WHATSAPP
+   SEND ORDER — Premium WhatsApp Message
 =================================== */
 function sendOrder() {
   const items = Object.values(cart);
@@ -692,35 +682,84 @@ function sendOrder() {
   if (!address) { alert("Please enter your delivery address."); return; }
 
   const t = cartTotals();
-  const orderId = "ORD-" + Date.now().toString().slice(-6);
-  const dateStr = new Date().toLocaleString("en-LK", {
-    dateStyle: "medium", timeStyle: "short"
+  const now = new Date();
+  const orderId = "ORD-" + String(now.getTime()).slice(-6);
+
+  const dateStr = now.toLocaleDateString("en-GB", {
+    day: "2-digit", month: "long", year: "numeric"
+  });
+  const timeStr = now.toLocaleTimeString("en-US", {
+    hour: "2-digit", minute: "2-digit", hour12: true
   });
 
-  let msg = "🛒 *NEW ORDER — EMOON3D*\n";
-  msg += "*Order ID:* " + orderId + "\n";
-  msg += "*Date:* " + dateStr + "\n\n";
-  msg += "*Customer Details*\n";
+  const DIVIDER = "━━━━━━━━━━━━━━━━━━";
+
+  // Build products section — supports multiple items
+  let productSection = "";
+  items.forEach((item) => {
+    const p = item.product;
+    const sku = (p.sku && String(p.sku).trim()) ? String(p.sku).trim() : "-";
+    const unit = Number(p.price) || 0;
+    const lineTotal = unit * item.qty;
+
+    productSection +=
+      "Product: " + (p.name || "Product") + "\n" +
+      "SKU: " + sku + "\n" +
+      "Quantity: " + item.qty + "\n" +
+      "Unit Price: " + money(unit) + "\n" +
+      "Subtotal: " + money(lineTotal) + "\n" +
+      "\n";
+  });
+  productSection = productSection.trimEnd();
+
+  // Assemble the message
+  let msg = "";
+  msg += "*EMOON3D*\n";
+  msg += "_PREMIUM ONLINE STORE_\n\n";
+  msg += "🛍️ *NEW ORDER RECEIVED!*\n\n";
+  msg += "Thank you for shopping with Emoon3D.\n\n";
+
+  msg += DIVIDER + "\n\n";
+  msg += "📦 *ORDER INFORMATION*\n\n";
+  msg += "Order ID: " + orderId + "\n";
+  msg += "Date: " + dateStr + "\n";
+  msg += "Time: " + timeStr + "\n\n";
+
+  msg += DIVIDER + "\n\n";
+  msg += "👤 *CUSTOMER DETAILS*\n\n";
   msg += "Name: " + name + "\n";
   msg += "Phone: " + phone + "\n";
   msg += "Address: " + address + "\n";
   if (notes) msg += "Notes: " + notes + "\n";
-  msg += "\n*Order Items*\n";
+  msg += "\n";
 
-  items.forEach((item, i) => {
-    const p = item.product;
-    msg += (i + 1) + ". " + p.name + "\n";
-    msg += "   SKU: " + (p.sku || "-") + "\n";
-    msg += "   Qty: " + item.qty + " × " + money(p.price) + " = " + money(Number(p.price) * item.qty) + "\n";
-  });
+  msg += DIVIDER + "\n\n";
+  msg += "🛒 *ORDER SUMMARY*\n\n";
+  msg += productSection + "\n\n";
 
-  msg += "\n*TOTAL: " + money(t.subtotal) + "*\n";
-  msg += "\nSent via Emoon3D website.";
+  msg += DIVIDER + "\n\n";
+  msg += "💰 *PAYMENT SUMMARY*\n\n";
+  msg += "Items Subtotal: " + money(t.subtotal) + "\n";
+  msg += "Delivery (Islandwide): " + money(t.delivery) + "\n";
+  msg += "*TOTAL AMOUNT: " + money(t.total) + "*\n\n";
 
+  msg += DIVIDER + "\n\n";
+  msg += "📌 *CONFIRMATION PAYMENT: Rs 350*\n\n";
+  msg += "Please send your bank details so I can pay Rs 350 to confirm this order.\n\n";
+
+  msg += DIVIDER + "\n\n";
+  msg += "✅ *ORDER SUCCESSFULLY PLACED*\n\n";
+  msg += "Thank you for choosing EMOON3D!\n\n";
+  msg += "We appreciate your support. Our team will contact you shortly to confirm your order.\n\n";
+
+  msg += DIVIDER + "\n";
+  msg += "_EMOON3D | PREMIUM ONLINE STORE_";
+
+  // Open WhatsApp
   const url = "https://wa.me/" + YOUR_WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg);
   window.open(url, "_blank");
 
-  // Clear the cart after sending
+  // Clear cart + form
   cart = {};
   saveCart();
   renderCart();
@@ -733,9 +772,7 @@ function sendOrder() {
   document.getElementById("custNotes").value = "";
 }
 
-/* ===================================
-   LOAD PRODUCTS
-=================================== */
+/* LOAD PRODUCTS */
 async function loadProducts() {
   const grid = document.getElementById("products");
   grid.innerHTML = '<div class="message">Loading collection...</div>';
