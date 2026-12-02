@@ -1,1128 +1,230 @@
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#ffffff">
-<title>Emoon3D — Dummy 13 Store</title>
-
-<style>
-:root {
-  --black: #111111;
-  --white: #ffffff;
-  --grey: #777777;
-  --light: #f6f6f6;
-  --border: #eaeaea;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  background: var(--white);
-  color: var(--black);
-  font-family: Arial, Helvetica, sans-serif;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button, input {
-  font: inherit;
-}
-
-.wrap {
-  width: min(1200px, calc(100% - 48px));
-  margin: auto;
-}
-
-/* HEADER */
-
-header {
-  height: 76px;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: #ffffffed;
-  backdrop-filter: blur(15px);
-  border-bottom: 1px solid var(--border);
-}
-
-.header-inner {
-  height: 100%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.logo {
-  font-size: 25px;
-  font-weight: 900;
-  letter-spacing: -1.5px;
-}
-
-.logo span {
-  color: #888;
-}
-
-nav {
-  display: flex;
-  gap: 32px;
-  align-items: center;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-nav a {
-  transition: .2s;
-}
-
-nav a:hover {
-  opacity: .5;
-}
-
-.nav-shop {
-  background: var(--black);
-  color: white;
-  padding: 13px 21px;
-  border-radius: 3px;
-}
-
-/* HERO */
-
-.hero {
-  padding: 75px 0 85px;
-}
-
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 65px;
-}
-
-.eyebrow {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 2.5px;
-  text-transform: uppercase;
-  color: #888;
-}
-
-h1 {
-  font-size: clamp(54px, 7vw, 91px);
-  line-height: .95;
-  letter-spacing: -6px;
-  margin: 24px 0;
-  font-weight: 900;
-}
-
-.hero-description {
-  color: var(--grey);
-  max-width: 430px;
-  font-size: 14px;
-  line-height: 1.9;
-}
-
-.button {
-  display: inline-flex;
-  align-items: center;
-  gap: 20px;
-  margin-top: 25px;
-  background: var(--black);
-  color: white;
-  padding: 17px 23px;
-  font-size: 11px;
-  font-weight: 700;
-  border: 1px solid var(--black);
-  transition: .25s;
-}
-
-.button:hover {
-  background: white;
-  color: black;
-}
-
-.hero-image {
-  height: 470px;
-  background: #f3f3f3;
-  position: relative;
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-}
-
-.hero-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.hero-image-label {
-  position: absolute;
-  bottom: 20px;
-  left: 22px;
-  font-size: 9px;
-  letter-spacing: 2px;
-  font-weight: bold;
-  color: #555;
-}
-
-/* INTRO STRIP */
-
-.intro-strip {
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  padding: 22px 0;
-}
-
-.strip-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-}
-
-.strip-item {
-  font-size: 11px;
-  color: #777;
-}
-
-.strip-item strong {
-  display: block;
-  color: #111;
-  font-size: 12px;
-  margin-bottom: 5px;
-}
-
-/* COLLECTION */
-
-.collection {
-  padding: 90px 0;
-}
-
-.section-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  gap: 25px;
-  margin-bottom: 40px;
-}
-
-h2 {
-  font-size: clamp(34px, 4vw, 49px);
-  letter-spacing: -2.5px;
-  margin: 12px 0 0;
-}
-
-.section-description {
-  max-width: 350px;
-  color: #888;
-  font-size: 12px;
-  line-height: 1.8;
-}
-
-/* FILTER */
-
-.toolbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 20px;
-  margin-bottom: 30px;
-}
-
-.filters {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.filter {
-  background: white;
-  color: #666;
-  border: 1px solid #e5e5e5;
-  padding: 12px 18px;
-  font-size: 10px;
-  cursor: pointer;
-  transition: .2s;
-}
-
-.filter:hover,
-.filter.active {
-  background: black;
-  color: white;
-  border-color: black;
-}
-
-.search {
-  width: 230px;
-  height: 42px;
-  border: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  padding: 0 13px;
-}
-
-.search input {
-  width: 100%;
-  border: none;
-  outline: none;
-  font-size: 11px;
-}
-
-/* PRODUCT GRID */
-
-.product-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-}
-
-.product-card {
-  background: white;
-  border: 1px solid var(--border);
-  transition: .25s;
-  min-width: 0;
-}
-
-.product-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 15px 35px #0000000b;
-}
-
-.product-image {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  position: relative;
-  background: #f4f4f4;
-  overflow: hidden;
-}
-
-.product-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform .35s;
-}
-
-.product-card:hover .product-image img {
-  transform: scale(1.035);
-}
-
-/* IMPORTANT:
-   Product images are NOT grayscale.
-   Actual product colours stay visible.
-*/
-
-.product-image img {
-  filter: none;
-}
-
-.stock-label {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  background: white;
-  padding: 9px 11px;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: .5px;
-}
-
-.product-details {
-  padding: 19px;
-}
-
-.product-category {
-  color: #999;
-  font-size: 9px;
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
-}
-
-.product-details h3 {
-  font-size: 17px;
-  letter-spacing: -.4px;
-  margin: 11px 0;
-}
-
-.product-description {
-  color: #888;
-  font-size: 11px;
-  line-height: 1.7;
-  min-height: 38px;
-}
-
-.product-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  border-top: 1px solid var(--border);
-  padding-top: 15px;
-  margin-top: 17px;
-}
-
-.product-price {
-  font-size: 15px;
-  font-weight: 800;
-}
-
-.product-type {
-  background: #f2f2f2;
-  padding: 8px 10px;
-  font-size: 9px;
-  color: #555;
-}
-
-/* EMPTY / LOADING */
-
-.message {
-  padding: 65px 20px;
-  text-align: center;
-  background: #f7f7f7;
-  color: #888;
-  font-size: 12px;
-  line-height: 1.8;
-  grid-column: 1 / -1;
-}
-
-/* ABOUT */
-
-.about-section {
-  padding: 15px 0 85px;
-}
-
-.about {
-  background: #111;
-  color: white;
-  padding: 55px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 35px;
-}
-
-.about h2 {
-  color: white;
-}
-
-.about p {
-  color: #aaa;
-  font-size: 12px;
-  line-height: 2;
-  max-width: 440px;
-}
-
-.about-art {
-  height: 210px;
-  background: white;
-  color: black;
-  display: grid;
-  place-items: center;
-  font-size: 48px;
-  font-weight: 900;
-  letter-spacing: -4px;
-}
-
-/* FOOTER */
-
-footer {
-  border-top: 1px solid var(--border);
-  padding: 30px 0;
-  color: #888;
-  font-size: 10px;
-}
-
-.footer-inner {
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-}
-
-/* RESPONSIVE */
-
-@media(max-width: 800px) {
-  .hero-grid {
-    gap: 30px;
-  }
-
-  .hero-image {
-    height: 370px;
-  }
-
-  .product-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .about {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media(max-width: 560px) {
-  .wrap {
-    width: calc(100% - 30px);
-  }
-
-  header {
-    height: 65px;
-  }
-
-  .logo {
-    font-size: 22px;
-  }
-
-  nav {
-    gap: 14px;
-    font-size: 10px;
-  }
-
-  nav a:nth-child(2) {
-    display: none;
-  }
-
-  .nav-shop {
-    padding: 11px 13px;
-  }
-
-  .hero {
-    padding: 50px 0;
-  }
-
-  .hero-grid {
-    grid-template-columns: 1fr;
-    gap: 35px;
-  }
-
-  h1 {
-    font-size: 60px;
-    letter-spacing: -4px;
-  }
-
-  .hero-image {
-    height: 340px;
-  }
-
-  .strip-inner {
-    gap: 10px;
-  }
-
-  .strip-item {
-    font-size: 9px;
-  }
-
-  .strip-item strong {
-    font-size: 10px;
-  }
-
-  .collection {
-    padding: 65px 0;
-  }
-
-  .section-heading {
-    display: block;
-  }
-
-  .section-description {
-    margin-top: 16px;
-  }
-
-  .toolbar {
-    align-items: stretch;
-  }
-
-  .search {
-    width: 100%;
-  }
-
-  .product-grid {
-    gap: 10px;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .product-details {
-    padding: 12px;
-  }
-
-  .product-details h3 {
-    font-size: 13px;
-  }
-
-  .product-description {
-    font-size: 10px;
-  }
-
-  .product-price {
-    font-size: 12px;
-  }
-
-  .product-type {
-    font-size: 8px;
-    padding: 7px;
-  }
-
-  .stock-label {
-    top: 8px;
-    left: 8px;
-    padding: 7px;
-    font-size: 8px;
-  }
-
-  .about {
-    padding: 27px;
-  }
-
-  .about-art {
-    height: 150px;
-    font-size: 38px;
-  }
-
-  .footer-inner {
-    flex-direction: column;
-  }
-}
-</style>
-</head>
-
-<body>
-
-<header>
-  <div class="wrap header-inner">
-
-    <a href="#" class="logo">Emoon<span>3D</span></a>
-
-    <nav>
-      <a href="#collection">Shop</a>
-      <a href="#about">About</a>
-      <a href="#collection" class="nav-shop">Explore Store ↗</a>
-    </nav>
-
-  </div>
-</header>
-
-<main>
-
-<!-- HERO -->
-
-<section class="hero">
-  <div class="wrap hero-grid">
-
-    <div>
-      <div class="eyebrow">Emoon3D / Official Store</div>
-
-      <h1>
-        Made to<br>
-        imagine.
-      </h1>
-
-      <p class="hero-description">
-        Discover Dummy 13 figures and accessories
-        designed for creativity. Explore different
-        colours, build your collection and bring
-        your ideas to life.
-      </p>
-
-      <a href="#collection" class="button">
-        SHOP COLLECTION <span>↗</span>
-      </a>
-    </div>
-
-    <div class="hero-image">
-      <!-- CSS illustration, replace with your own hero image if desired -->
-      <div style="
-        font-size:75px;
-        font-weight:900;
-        letter-spacing:-8px;
-        text-align:center;
-        line-height:1;
-      ">
-        D13
-        <div style="
-          font-size:11px;
-          letter-spacing:4px;
-          margin-top:15px;
-          font-weight:600;
-        ">
-          EMOON3D
-        </div>
-      </div>
-
-      <div class="hero-image-label">
-        FIGURES · ACCESSORIES · CREATIVITY
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- STORE BENEFITS -->
-
-<section class="intro-strip">
-  <div class="wrap strip-inner">
-
-    <div class="strip-item">
-      <strong>3D Printed</strong>
-      Carefully produced
-    </div>
-
-    <div class="strip-item">
-      <strong>Multiple Colours</strong>
-      Find your favourite
-    </div>
-
-    <div class="strip-item">
-      <strong>Sri Lanka</strong>
-      Islandwide delivery
-    </div>
-
-  </div>
-</section>
-
-<!-- COLLECTION -->
-
-<section class="collection wrap" id="collection">
-
-  <div class="section-heading">
-    <div>
-      <div class="eyebrow">The Emoon3D collection</div>
-      <h2>Find your favourites.</h2>
-    </div>
-
-    <p class="section-description">
-      Explore our Dummy 13 figures and accessories.
-      Choose the products that match your style.
-    </p>
-  </div>
-
-  <div class="toolbar">
-
-    <div class="filters">
-
-      <button class="filter active" data-filter="all">
-        All Products
-      </button>
-
-      <button class="filter" data-filter="figure">
-        Figures
-      </button>
-
-      <button class="filter" data-filter="accessory">
-        Accessories
-      </button>
-
-    </div>
-
-    <div class="search">
-      <input
-        type="search"
-        id="search"
-        placeholder="Search collection..."
-      >
-    </div>
-
-  </div>
-
-  <div class="product-grid" id="products">
-
-    <div class="message" id="status">
-      Loading collection...
-    </div>
-
-  </div>
-
-</section>
-
-<!-- ABOUT -->
-
-<section class="about-section wrap" id="about">
-
-  <div class="about">
-
-    <div>
-      <div class="eyebrow" style="color:#aaa">
-        About Emoon3D
-      </div>
-
-      <h2>Creativity in every detail.</h2>
-
-      <p>
-        Emoon3D is a Sri Lankan 3D printing business
-        bringing creative ideas into reality.
-        We offer Dummy 13 figures, accessories
-        and other 3D printed creations.
-        Every product is an opportunity to create
-        something different.
-      </p>
-    </div>
-
-    <div class="about-art">
-      EMOON3D
-    </div>
-
-  </div>
-
-</section>
-
-</main>
-
-<footer>
-  <div class="wrap footer-inner">
-    <span>© <span id="year"></span> Emoon3D. All rights reserved.</span>
-    <span>Sri Lanka · Prices in LKR</span>
-  </div>
-</footer>
-
-<script>
-
-/* ===================================
-   EMOON3D EXISTING DATABASE
-=================================== */
-
-const API_URL =
-"https://script.google.com/macros/s/AKfycbz8ayzstYsKfVqtf2KQyQ8D6bBIZl1CNqIq-WmQOsIhC-L4TRAVnyW_DVHXm_scQ_jp/exec";
-
-document.getElementById("year").textContent =
-new Date().getFullYear();
-
-/* EXISTING JSONP CONNECTION */
-
-function api(action) {
-
-  return new Promise((resolve, reject) => {
-
-    const cb = "emoon_" + Math.random().toString(36).slice(2);
-
-    const script = document.createElement("script");
-
-    const timer = setTimeout(() => {
-      clean();
-      reject(Error("Server timeout"));
-    }, 15000);
-
-    function clean() {
-      clearTimeout(timer);
-      delete window[cb];
-      script.remove();
-    }
-
-    window[cb] = data => {
-      clean();
-
-      data && data.success
-        ? resolve(data)
-        : reject(Error(data?.error || "Request failed"));
-    };
-
-    script.onerror = () => {
-      clean();
-      reject(Error("Could not connect to store server"));
-    };
-
-    script.src = API_URL + "?" +
-      new URLSearchParams({
-        action,
-        callback: cb
-      });
-
-    document.body.appendChild(script);
-
-  });
-
-}
-
-/* ===================================
-   STORE DATA
-=================================== */
-
-let allProducts = [];
-let activeFilter = "all";
-
-function money(value) {
-
-  return "LKR " +
-    Number(value || 0).toLocaleString("en-LK");
-
-}
-
-/* PRODUCT TYPE */
-
-function getProductType(product) {
-
-  const text = (
-    String(product.name || "") + " " +
-    String(product.category || "")
-  ).toLowerCase();
-
-  if (
-    text.includes("accessor") ||
-    text.includes("add-on") ||
-    text.includes("addon") ||
-    text.includes("attachment") ||
-    text.includes("part")
-  ) {
-    return "accessory";
-  }
-
-  return "figure";
-
-}
-
-/* ===================================
-   PRODUCT CARD
-=================================== */
-
-function createProductCard(product) {
-
-  const card = document.createElement("article");
-
-  card.className = "product-card";
-
-  const photo = document.createElement("div");
-
-  photo.className = "product-image";
-
-  if (product.imageUrl) {
-
-    const img = document.createElement("img");
-
-    img.src = product.imageUrl;
-
-    img.alt = product.name || "Emoon3D product";
-
-    img.loading = "lazy";
-
-    img.onerror = () => {
-
-      const fallback = document.createElement("div");
-
-      fallback.className = "message";
-
-      fallback.textContent = "IMAGE UNAVAILABLE";
-
-      img.replaceWith(fallback);
-
-    };
-
-    photo.appendChild(img);
-
+/*\
+ * EMOON3D GOOGLE APPS SCRIPT BACKEND
+ * Keep this file separate from index.html and admin.html.
+ * Sheet tab: Products
+\*/
+const EMOON3D = {
+  SHEET_NAME: "Products",
+  HEADERS: ["ID","SKU","Product Name","Category","Description","Price LKR","Stock","Image URL","Status","Created Date"],
+  DRIVE_FOLDER_NAME: "Emoon3D Product Images",
+  PIN_PROPERTY: "ADMIN_PIN",
+  DEFAULT_PIN: "12345678",
+  UPLOAD_TTL_SECONDS: 21600,
+  MAX_IMAGE_BYTES: 45000,
+  MAX_CHUNKS: 60
+};
+
+function setupEmoon3D() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (!ss) throw new Error("Open the target Google Sheet, then Extensions > Apps Script, and paste this code there.");
+  let sheet = ss.getSheetByName(EMOON3D.SHEET_NAME);
+  if (!sheet) sheet = ss.insertSheet(EMOON3D.SHEET_NAME);
+
+  if (sheet.getLastRow() === 0) {
+    sheet.getRange(1,1,1,EMOON3D.HEADERS.length).setValues([EMOON3D.HEADERS]);
+    sheet.setFrozenRows(1);
   } else {
-
-    const fallback = document.createElement("div");
-
-    fallback.className = "message";
-
-    fallback.textContent = "EMOON3D";
-
-    photo.appendChild(fallback);
-
+    const headers = sheet.getRange(1,1,1,Math.max(1,sheet.getLastColumn())).getDisplayValues()[0].map(x => String(x).trim());
+    const missing = EMOON3D.HEADERS.filter(h => !headers.includes(h));
+    if (missing.length) throw new Error("Missing required headers in row 1: " + missing.join(", ") + ". Do not delete product rows; correct only the header row.");
   }
 
-  const stock = document.createElement("span");
-
-  stock.className = "stock-label";
-
-  stock.textContent =
-    Number(product.stock) > 0
-      ? "IN STOCK"
-      : "MADE TO ORDER";
-
-  photo.appendChild(stock);
-
-  const details = document.createElement("div");
-
-  details.className = "product-details";
-
-  const category = document.createElement("div");
-
-  category.className = "product-category";
-
-  category.textContent = product.category || "Dummy 13";
-
-  const name = document.createElement("h3");
-
-  name.textContent = product.name || "Dummy 13 Product";
-
-  const description = document.createElement("p");
-
-  description.className = "product-description";
-
-  description.textContent =
-    product.description || "3D printed by Emoon3D.";
-
-  const footer = document.createElement("div");
-
-  footer.className = "product-footer";
-
-  const price = document.createElement("span");
-
-  price.className = "product-price";
-
-  price.textContent = money(product.price);
-
-  const tag = document.createElement("span");
-
-  tag.className = "product-type";
-
-  tag.textContent =
-    getProductType(product) === "accessory"
-      ? "ACCESSORY"
-      : "FIGURE";
-
-  footer.append(price, tag);
-
-  details.append(category, name, description, footer);
-
-  card.append(photo, details);
-
-  return card;
-
-}
-
-/* ===================================
-   SEARCH AND FILTER
-=================================== */
-
-function renderProducts() {
-
-  const grid = document.getElementById("products");
-
-  const status = document.getElementById("status");
-
-  const search = document.getElementById("search")
-    .value.toLowerCase().trim();
-
-  const filtered = allProducts.filter(product => {
-
-    const type = getProductType(product);
-
-    const text = (
-      String(product.name || "") + " " +
-      String(product.category || "") + " " +
-      String(product.description || "")
-    ).toLowerCase();
-
-    return (
-      (activeFilter === "all" || type === activeFilter) &&
-      text.includes(search)
-    );
-
-  });
-
-  grid.replaceChildren();
-
-  if (filtered.length === 0) {
-
-    const message = document.createElement("div");
-
-    message.className = "message";
-
-    message.textContent = allProducts.length
-      ? "No products found. Try another search."
-      : "Our collection is being prepared. Please check back soon.";
-
-    grid.appendChild(message);
-
-    return;
-
+  const props = PropertiesService.getScriptProperties();
+  if (!props.getProperty(EMOON3D.PIN_PROPERTY)) {
+    props.setProperty(EMOON3D.PIN_PROPERTY, props.getProperty("EMOON3D_ADMIN_PIN") || EMOON3D.DEFAULT_PIN);
   }
-
-  filtered.forEach(product => {
-
-    grid.appendChild(createProductCard(product));
-
-  });
-
+  let folder = null;
+  const folderId = props.getProperty("EMOON3D_IMAGE_FOLDER_ID");
+  if (folderId) { try { folder = DriveApp.getFolderById(folderId); } catch (e) {} }
+  if (!folder) {
+    const matches = DriveApp.getFoldersByName(EMOON3D.DRIVE_FOLDER_NAME);
+    folder = matches.hasNext() ? matches.next() : DriveApp.createFolder(EMOON3D.DRIVE_FOLDER_NAME);
+    props.setProperty("EMOON3D_IMAGE_FOLDER_ID", folder.getId());
+  }
+  return {success:true, message:"Emoon3D setup is ready.", sheet:sheet.getName(), imageFolder:folder.getName()};
 }
 
-/* FILTER BUTTONS */
-
-document.querySelectorAll(".filter").forEach(button => {
-
-  button.addEventListener("click", () => {
-
-    document.querySelectorAll(".filter").forEach(item => {
-      item.classList.remove("active");
-    });
-
-    button.classList.add("active");
-
-    activeFilter = button.dataset.filter;
-
-    renderProducts();
-
-  });
-
-});
-
-/* SEARCH */
-
-document.getElementById("search")
-  .addEventListener("input", renderProducts);
-
-/* ===================================
-   LOAD DATABASE PRODUCTS
-=================================== */
-
-async function loadProducts() {
-
-  const grid = document.getElementById("products");
-
-  grid.innerHTML =
-    '<div class="message">Loading collection...</div>';
-
+function doGet(e) {
+  let result;
   try {
-
-    const data = await api("list");
-
-    allProducts = (data.products || []).filter(product => {
-
-      const text = (
-        String(product.name || "") + " " +
-        String(product.category || "")
-      ).toLowerCase();
-
-      return (
-        text.includes("dummy 13") ||
-        text.includes("dummy13") ||
-        text.includes("accessor") ||
-        text.includes("add-on") ||
-        text.includes("addon") ||
-        text.includes("attachment")
-      );
-
-    });
-
-    renderProducts();
-
-  } catch (error) {
-
-    console.error("Emoon3D database error:", error);
-
-    grid.innerHTML =
-      '<div class="message">Unable to load products. Please try again later.</div>';
-
+    const p = (e && e.parameter) || {};
+    result = routeAction_(String(p.action || "list"), p);
+  } catch (err) {
+    result = {success:false, error:err && err.message ? err.message : String(err)};
   }
+  const callback = e && e.parameter && e.parameter.callback;
+  const json = JSON.stringify(result);
+  if (callback && /^[A-Za-z_$][0-9A-Za-z_$\.]*$/.test(callback)) {
+    return ContentService.createTextOutput(callback + "(" + json + ");")
+      .setMimeType(ContentService.MimeType.JAVASCRIPT);
+  }
+  return ContentService.createTextOutput(json).setMimeType(ContentService.MimeType.JSON);
+}
+function doPost(e) { return doGet(e); }
 
+function routeAction_(action,p) {
+  switch(action) {
+    case "ping": return {success:true,message:"Emoon3D backend connected."};
+    case "list": return listProducts_(p);
+    case "login": requirePin_(p.pin); return {success:true,message:"Login successful."};
+    case "save": requirePin_(p.pin); return saveProduct_(p.product);
+    case "delete": requirePin_(p.pin); return deleteProduct_(p.id);
+    case "changePin": requirePin_(p.pin); return changePin_(p.newPin);
+    case "imageStart": requirePin_(p.pin); return imageStart_(p);
+    case "imageChunk": requirePin_(p.pin); return imageChunk_(p);
+    case "imageFinish": requirePin_(p.pin); return imageFinish_(p);
+    default: return {success:false,error:"Unknown action: " + action};
+  }
 }
 
-/* START STORE */
+function getSheet_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (!ss) throw new Error("No linked Google Sheet. Open Apps Script from your Google Sheet.");
+  const sh = ss.getSheetByName(EMOON3D.SHEET_NAME);
+  if (!sh) throw new Error("Products sheet not found. Run setupEmoon3D() first.");
+  return sh;
+}
+function getMap_(sh) {
+  const heads = sh.getRange(1,1,1,sh.getLastColumn()).getDisplayValues()[0].map(x=>String(x).trim());
+  const map = {};
+  heads.forEach((h,i)=>map[h]=i);
+  const missing = EMOON3D.HEADERS.filter(h=>map[h]===undefined);
+  if (missing.length) throw new Error("Missing sheet columns: "+missing.join(", "));
+  return map;
+}
+function val_(row,map,key) { return row[map[key]] === undefined ? "" : row[map[key]]; }
+function dateText_(v) { return v instanceof Date && !isNaN(v.getTime()) ? v.toISOString() : (v || ""); }
 
-loadProducts();
+function listProducts_(p) {
+  const admin = String(p.admin||"").toLowerCase()==="true";
+  if (admin) requirePin_(p.pin);
+  const sh=getSheet_(), map=getMap_(sh), last=sh.getLastRow();
+  if (last<2) return {success:true,products:[]};
+  const rows=sh.getRange(2,1,last-1,sh.getLastColumn()).getValues();
+  const products=rows.map(r=>({
+    id:val_(r,map,"ID"), sku:val_(r,map,"SKU"), name:val_(r,map,"Product Name"),
+    category:val_(r,map,"Category"), description:val_(r,map,"Description"),
+    price:val_(r,map,"Price LKR"), stock:val_(r,map,"Stock"),
+    imageUrl:val_(r,map,"Image URL"), status:val_(r,map,"Status"),
+    createdAt:dateText_(val_(r,map,"Created Date"))
+  })).filter(x=>x.id||x.name);
+  return {success:true,products:admin?products:products.filter(x=>String(x.status).toLowerCase()==="published")};
+}
 
-</script>
+function saveProduct_(raw) {
+  if (!raw) throw new Error("Product details are missing.");
+  let p; try { p=JSON.parse(raw); } catch(e) { throw new Error("Product data is invalid."); }
+  const name=String(p.name||"").trim(), price=Number(p.price), stock=Number(p.stock||0);
+  if (!name) throw new Error("Product name is required.");
+  if (!isFinite(price)||price<0) throw new Error("Enter a valid price.");
+  if (!isFinite(stock)||stock<0) throw new Error("Enter a valid stock quantity.");
 
-</body>
-</html>
+  const sh=getSheet_(), map=getMap_(sh), last=sh.getLastRow();
+  const ids=last>=2?sh.getRange(2,map.ID+1,last-1,1).getDisplayValues().flat():[];
+  const id=String(p.id||"").trim()||Utilities.getUuid();
+  let rowNo=ids.findIndex(x=>String(x)===id);
+  rowNo=rowNo>=0?rowNo+2:Math.max(2,last+1);
+  const old=rowNo<=last?sh.getRange(rowNo,1,1,sh.getLastColumn()).getValues()[0]:[];
+  const row=new Array(sh.getLastColumn()).fill("");
+  Object.keys(map).forEach(h=>{if(old.length && old[map[h]]!==undefined) row[map[h]]=old[map[h]];});
+  row[map.ID]=id;
+  row[map.SKU]=String(p.sku||"").trim();
+  row[map["Product Name"]]=name;
+  row[map.Category]=String(p.category||"").trim();
+  row[map.Description]=String(p.description||"").trim();
+  row[map["Price LKR"]]=price;
+  row[map.Stock]=stock;
+  row[map["Image URL"]]=String(p.imageUrl||"").trim();
+  row[map.Status]=String(p.status)==="Published"?"Published":"Draft";
+  const existingCreated = old.length ? dateText_(val_(old,map,"Created Date")) : "";
+  row[map["Created Date"]]=p.createdAt || existingCreated || new Date().toISOString();
+  sh.getRange(rowNo,1,1,row.length).setValues([row]);
+  return {success:true,message:"Product saved.",id:id};
+}
+
+function deleteProduct_(id) {
+  id=String(id||"").trim();
+  if(!id) throw new Error("Product ID is missing.");
+  const sh=getSheet_(),map=getMap_(sh),last=sh.getLastRow();
+  if(last<2) throw new Error("Product not found.");
+  const ids=sh.getRange(2,map.ID+1,last-1,1).getDisplayValues();
+  for(let i=0;i<ids.length;i++) if(String(ids[i][0])===id) {
+    sh.deleteRow(i+2); return {success:true,message:"Product deleted."};
+  }
+  throw new Error("Product not found.");
+}
+
+function getPin_() {
+  const props=PropertiesService.getScriptProperties();
+  return props.getProperty(EMOON3D.PIN_PROPERTY)||props.getProperty("EMOON3D_ADMIN_PIN")||EMOON3D.DEFAULT_PIN;
+}
+function requirePin_(pin) {
+  const cache = CacheService.getScriptCache();
+  const key = "pin_fail_" + (Session.getTemporaryActiveUserKey() || "anon");
+  const fails = Number(cache.get(key) || 0);
+  if (fails >= 8) throw new Error("Too many incorrect attempts. Wait a few minutes and try again.");
+  if (String(pin || "") !== String(getPin_())) {
+    cache.put(key, String(fails + 1), 300);
+    throw new Error("Incorrect Admin PIN.");
+  }
+  cache.remove(key);
+}
+function changePin_(newPin) {
+  newPin=String(newPin||"");
+  if(!/^\d{8,}$/.test(newPin)) throw new Error("New PIN must contain at least 8 digits.");
+  PropertiesService.getScriptProperties().setProperty(EMOON3D.PIN_PROPERTY,newPin);
+  return {success:true,message:"Admin PIN changed."};
+}
+
+function imageStart_(p) {
+  const total=Number(p.total);
+  if(!isFinite(total)||total<1||total>EMOON3D.MAX_CHUNKS) throw new Error("Invalid image upload size.");
+  const id=Utilities.getUuid(), meta={total:total,name:cleanName_(p.name||"Emoon3D-product.jpg")};
+  CacheService.getScriptCache().put("emoon_up_"+id,JSON.stringify(meta),EMOON3D.UPLOAD_TTL_SECONDS);
+  return {success:true,uploadId:id};
+}
+function imageChunk_(p) {
+  const id=String(p.uploadId||""), cache=CacheService.getScriptCache(), key="emoon_up_"+id;
+  const metaText=cache.get(key);
+  if(!metaText) throw new Error("Image upload expired. Select the image again.");
+  const meta=JSON.parse(metaText), n=Number(p.index);
+  const safe = String(p.chunk || "").replace(/-/g,'+').replace(/_/g,'/');
+  if(!isFinite(n)||n<0||n>=meta.total) throw new Error("Invalid image part number.");
+  if(!safe||safe.length>1500) throw new Error("Image part is empty or too large.");
+  cache.put(key+"_"+n,safe,EMOON3D.UPLOAD_TTL_SECONDS);
+  return {success:true,received:n};
+}
+function imageFinish_(p) {
+  const id=String(p.uploadId||""),cache=CacheService.getScriptCache(),key="emoon_up_"+id;
+  const metaText=cache.get(key);
+  if(!metaText) throw new Error("Image upload expired. Select the image again.");
+  const meta=JSON.parse(metaText),parts=[];
+  for(let i=0;i<meta.total;i++) {
+    const part=cache.get(key+"_"+i);
+    if(part===null) throw new Error("Image part "+(i+1)+" is missing. Upload the photo again.");
+    parts.push(part);
+  }
+  const bytes=Utilities.base64Decode(parts.join(""));
+  if(bytes.length>EMOON3D.MAX_IMAGE_BYTES) throw new Error("Image is too large after compression.");
+  const blob=Utilities.newBlob(bytes,"image/jpeg",meta.name);
+  const file=getImageFolder_().createFile(blob);
+  file.setSharing(DriveApp.Access.ANYONE_WITH_LINK,DriveApp.Permission.VIEW);
+  cache.remove(key);
+  for(let i=0;i<meta.total;i++) cache.remove(key+"_"+i);
+  return {
+    success:true,
+    imageUrl:"https://lh3.googleusercontent.com/d/"+file.getId()+"=w1000",
+    fileId:file.getId()
+  };
+}
+function getImageFolder_() {
+  const props=PropertiesService.getScriptProperties(),id=props.getProperty("EMOON3D_IMAGE_FOLDER_ID");
+  if(id) { try { return DriveApp.getFolderById(id); } catch(e) {} }
+  const found=DriveApp.getFoldersByName(EMOON3D.DRIVE_FOLDER_NAME);
+  const folder=found.hasNext()?found.next():DriveApp.createFolder(EMOON3D.DRIVE_FOLDER_NAME);
+  props.setProperty("EMOON3D_IMAGE_FOLDER_ID",folder.getId());
+  return folder;
+}
+function cleanName_(name) {
+  return String(name||"Emoon3D-product.jpg").replace(/[\\\/:*?"<>|#%{}\[\]^`]/g,"_").slice(0,90);
+}
