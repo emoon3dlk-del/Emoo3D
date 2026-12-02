@@ -138,10 +138,16 @@ footer { border-top: 1px solid var(--border); padding: 30px 0; color: #888; font
 .cart-head {
   padding: 20px 22px; border-bottom: 1px solid var(--border);
   display: flex; justify-content: space-between; align-items: center;
+  flex-shrink: 0;
 }
 .cart-head h3 { margin: 0; font-size: 18px; letter-spacing: -.5px; }
 .cart-close { background: none; border: 0; font-size: 24px; cursor: pointer; color: #888; }
-.cart-body { flex: 1; overflow-y: auto; padding: 15px 22px; }
+.cart-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 15px 22px;
+}
 .cart-empty { text-align: center; color: #999; padding: 60px 0; font-size: 13px; }
 
 .cart-item {
@@ -160,7 +166,12 @@ footer { border-top: 1px solid var(--border); padding: 30px 0; color: #888; font
 .qty-ctrl span { font-size: 12px; min-width: 20px; text-align: center; }
 .remove-item { background: none; border: 0; color: #b42318; font-size: 11px; cursor: pointer; padding: 0; margin-top: 4px; }
 
-.cart-foot { padding: 20px 22px; border-top: 1px solid var(--border); background: #fafafa; }
+.cart-foot {
+  padding: 20px 22px;
+  border-top: 1px solid var(--border);
+  background: #fafafa;
+  flex-shrink: 0;
+}
 .cart-total-row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 13px; }
 .cart-total-row.total { font-size: 18px; font-weight: 800; margin: 12px 0 18px; }
 
@@ -171,7 +182,15 @@ footer { border-top: 1px solid var(--border); padding: 30px 0; color: #888; font
 .checkout-btn:hover { background: #1ea952; }
 
 /* Checkout form */
-.checkout-form { padding: 16px 22px; border-top: 1px solid var(--border); background: white; display: none; }
+.checkout-form {
+  padding: 16px 22px;
+  border-top: 1px solid var(--border);
+  background: white;
+  display: none;
+  flex-shrink: 0;
+  max-height: 60vh;
+  overflow-y: auto;
+}
 .checkout-form.open { display: block; }
 .checkout-form h4 { margin: 0 0 12px; font-size: 14px; }
 .checkout-form label { font-size: 11px; font-weight: 700; color: #555; display: block; margin: 10px 0 4px; }
@@ -685,14 +704,12 @@ function sendOrder() {
   const now = new Date();
   const orderId = "ORD-" + String(now.getTime()).slice(-6);
 
-  // Format: 02 Dec 2026
   const dateStr = now.toLocaleDateString("en-GB", {
     day: "2-digit", month: "short", year: "numeric"
   });
 
   const DIVIDER = "━━━━━━━━━━━━━━━";
 
-  // Product lines: "Product × Qty — LKR Total"
   const productLines = items.map(item => {
     const p = item.product;
     const unit = Number(p.price) || 0;
@@ -700,7 +717,6 @@ function sendOrder() {
     return (p.name || "Product") + " × " + item.qty + " — " + money(lineTotal);
   }).join("\n");
 
-  // Build message
   let msg = "";
   msg += "*EMOON3D*\n";
   msg += "NEW ORDER\n";
@@ -723,11 +739,9 @@ function sendOrder() {
   msg += DIVIDER + "\n\n";
   msg += "Thank you for choosing EMOON3D.";
 
-  // Open WhatsApp
   const url = "https://wa.me/" + YOUR_WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg);
   window.open(url, "_blank");
 
-  // Clear cart + form
   cart = {};
   saveCart();
   renderCart();
