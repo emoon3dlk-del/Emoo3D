@@ -666,7 +666,7 @@ function hideCheckout() {
 }
 
 /* ===================================
-   SEND ORDER — Premium WhatsApp Message
+   SEND ORDER — Final Compact Format
 =================================== */
 function sendOrder() {
   const items = Object.values(cart);
@@ -685,75 +685,43 @@ function sendOrder() {
   const now = new Date();
   const orderId = "ORD-" + String(now.getTime()).slice(-6);
 
+  // Format: 02 Dec 2026
   const dateStr = now.toLocaleDateString("en-GB", {
-    day: "2-digit", month: "long", year: "numeric"
-  });
-  const timeStr = now.toLocaleTimeString("en-US", {
-    hour: "2-digit", minute: "2-digit", hour12: true
+    day: "2-digit", month: "short", year: "numeric"
   });
 
-  const DIVIDER = "━━━━━━━━━━━━━━━━━━";
+  const DIVIDER = "━━━━━━━━━━━━━━━";
 
-  // Build products section — supports multiple items
-  let productSection = "";
-  items.forEach((item) => {
+  // Product lines: "Product × Qty — LKR Total"
+  const productLines = items.map(item => {
     const p = item.product;
-    const sku = (p.sku && String(p.sku).trim()) ? String(p.sku).trim() : "-";
     const unit = Number(p.price) || 0;
     const lineTotal = unit * item.qty;
+    return (p.name || "Product") + " × " + item.qty + " — " + money(lineTotal);
+  }).join("\n");
 
-    productSection +=
-      "Product: " + (p.name || "Product") + "\n" +
-      "SKU: " + sku + "\n" +
-      "Quantity: " + item.qty + "\n" +
-      "Unit Price: " + money(unit) + "\n" +
-      "Subtotal: " + money(lineTotal) + "\n" +
-      "\n";
-  });
-  productSection = productSection.trimEnd();
-
-  // Assemble the message
+  // Build message
   let msg = "";
   msg += "*EMOON3D*\n";
-  msg += "_PREMIUM ONLINE STORE_\n\n";
-  msg += "🛍️ *NEW ORDER RECEIVED!*\n\n";
-  msg += "Thank you for shopping with Emoon3D.\n\n";
+  msg += "NEW ORDER\n";
+  msg += "Order #" + orderId + " · " + dateStr + "\n\n";
 
   msg += DIVIDER + "\n\n";
-  msg += "📦 *ORDER INFORMATION*\n\n";
-  msg += "Order ID: " + orderId + "\n";
-  msg += "Date: " + dateStr + "\n";
-  msg += "Time: " + timeStr + "\n\n";
+  msg += "*CUSTOMER*\n\n";
+  msg += name + " | " + phone + "\n";
+  msg += address + "\n\n";
+
+  msg += "*ORDER DETAILS*\n\n";
+  msg += productLines + "\n\n";
 
   msg += DIVIDER + "\n\n";
-  msg += "👤 *CUSTOMER DETAILS*\n\n";
-  msg += "Name: " + name + "\n";
-  msg += "Phone: " + phone + "\n";
-  msg += "Address: " + address + "\n";
-  if (notes) msg += "Notes: " + notes + "\n";
-  msg += "\n";
+  msg += "Items: " + money(t.subtotal) + "\n";
+  msg += "Delivery: " + money(t.delivery) + "\n";
+  msg += "*TOTAL: " + money(t.total) + "*\n\n";
+  msg += "*ADVANCE PAYMENT: " + money(350) + "*\n\n";
 
   msg += DIVIDER + "\n\n";
-  msg += "🛒 *ORDER SUMMARY*\n\n";
-  msg += productSection + "\n\n";
-
-  msg += DIVIDER + "\n\n";
-  msg += "💰 *PAYMENT SUMMARY*\n\n";
-  msg += "Items Subtotal: " + money(t.subtotal) + "\n";
-  msg += "Delivery (Islandwide): " + money(t.delivery) + "\n";
-  msg += "*TOTAL AMOUNT: " + money(t.total) + "*\n\n";
-
-  msg += DIVIDER + "\n\n";
-  msg += "📌 *CONFIRMATION PAYMENT: Rs 350*\n\n";
-  msg += "Please send your bank details so I can pay Rs 350 to confirm this order.\n\n";
-
-  msg += DIVIDER + "\n\n";
-  msg += "✅ *ORDER SUCCESSFULLY PLACED*\n\n";
-  msg += "Thank you for choosing EMOON3D!\n\n";
-  msg += "We appreciate your support. Our team will contact you shortly to confirm your order.\n\n";
-
-  msg += DIVIDER + "\n";
-  msg += "_EMOON3D | PREMIUM ONLINE STORE_";
+  msg += "Thank you for choosing EMOON3D.";
 
   // Open WhatsApp
   const url = "https://wa.me/" + YOUR_WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg);
